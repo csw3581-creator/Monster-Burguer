@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17110d">
+  <meta name="description" content="Monster Burguer em Sorriso, Mato Grosso. Consulte as opções e fale pelo WhatsApp.">
+  <title>Monster Burguer | Sorriso - MT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17110d;
+      --ink-soft: #211812;
+      --cream: #f4ecdf;
+      --paper: #e9dece;
+      --white: #fffaf2;
+      --muted: #a99b8b;
+      --muted-dark: #76695d;
+      --tomato: #c5482c;
+      --tomato-dark: #9f321f;
+      --gold: #d8a45e;
+      --line-dark: rgba(255,250,242,.15);
+      --line-light: rgba(23,17,13,.15);
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Oswald', sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--tomato); color: white; }
+
+    .topbar {
+      min-height: 78px;
+      padding: 0 7.2%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      position: relative;
+      z-index: 20;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      color: var(--gold);
+    }
+    .logo-type {
+      display: flex;
+      flex-direction: column;
+      font: 700 17px/.95 var(--display);
+      letter-spacing: 1.3px;
+    }
+    .logo-type span:last-child {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      margin-top: 5px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+    }
+    .nav a:not(.nav-button) {
+      color: #d1c5b7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      transition: color .2s;
+    }
+    .nav a:not(.nav-button):hover { color: var(--gold); }
+    .nav-button {
+      padding: 13px 19px;
+      background: var(--tomato);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .nav-button:hover { background: #db5636; transform: translateY(-2px); }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      padding: 9px;
+      cursor: pointer;
+    }
+
+    .hero {
+      /* A primeira dobra completa a altura da tela, logo abaixo do cabeçalho. */
+      min-height: calc(100vh - 78px);
+      min-height: calc(100svh - 78px);
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 46%, rgba(197,72,44,.16), transparent 40%),
+        var(--ink);
+    }
+    .hero-copy {
+      padding: 95px 0 105px 11%;
+      align-self: center;
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: var(--tomato);
+    }
+    h1 {
+      margin: 27px 0 22px;
+      font: 700 clamp(68px, 8.3vw, 118px)/.91 var(--display);
+      text-transform: uppercase;
+      letter-spacing: -1.8px;
+    }
+    h1 .serif-word {
+      display: block;
+      margin-top: 4px;
+      color: var(--gold);
+      font: italic 600 clamp(52px, 6.7vw, 91px)/1.02 var(--serif);
+      letter-spacing: -3px;
+      text-transform: none;
+    }
+    .hero-description {
+      max-width: 330px;
+      color: #c5b8aa;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 25px 0 31px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      flex-wrap: wrap;
+    }
+    .button {
+      min-height: 54px;
+      padding: 0 21px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 27px;
+      background: var(--tomato);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .button:hover {
+      background: #db5636;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(197,72,44,.22);
+    }
+    .button .arrow { font-size: 17px; font-weight: 400; }
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #d2c5b6;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .sub-link span { color: var(--gold); font-size: 17px; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 60px;
+      color: #8f8173;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    .hero-note b { color: var(--tomato); font-size: 13px; }
+
+    /* Entrada curta e em sequência dos elementos principais da primeira dobra. */
+    .hero-copy > * {
+      opacity: 0;
+      animation: heroRise .72s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    .hero-copy > .eyebrow { animation-delay: .08s; }
+    .hero-copy > h1 { animation-delay: .18s; }
+    .hero-copy > .hero-description { animation-delay: .30s; }
+    .hero-copy > .actions { animation-delay: .42s; }
+    .hero-copy > .hero-note { animation-delay: .54s; }
+    .eyebrow::before { animation: lineGrow .7s .25s ease both; transform-origin: left; }
+    .button .arrow { transition: transform .25s ease; }
+    .button:hover .arrow { transform: translate(3px, -2px); }
+    .sub-link span { transition: transform .25s ease; }
+    .sub-link:hover span { transform: translateY(4px); }
+
+    .hero-photo-wrap {
+      position: relative;
+      min-height: 580px;
+      margin: 42px 7.2% 42px 0;
+      overflow: hidden;
+      border-radius: 3px 110px 3px 3px;
+      isolation: isolate;
+      background: #3b2a20;
+    }
+    .hero-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(23,17,13,.38), transparent 40%), linear-gradient(0deg, rgba(23,17,13,.25), transparent 35%);
+      pointer-events: none;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.02);
+      animation: photoEnter 1.2s ease both, slowZoom 18s ease-in-out infinite alternate;
+    }
+    .photo-caption {
+      position: absolute;
+      z-index: 2;
+      bottom: 24px;
+      left: 26px;
+      padding: 10px 13px;
+      background: rgba(23,17,13,.78);
+      color: #fff6e9;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .hero-side-label {
+      position: absolute;
+      top: 24px;
+      right: 23px;
+      z-index: 2;
+      writing-mode: vertical-rl;
+      color: white;
+      font: 600 11px var(--display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px #000;
+    }
+    .hero-photo-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: -35% auto -35% -45%;
+      width: 28%;
+      transform: rotate(18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+      animation: photoSheen 9s 1.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-corner {
+      position: absolute;
+      left: -21px;
+      bottom: 66px;
+      width: 82px;
+      height: 82px;
+      border: 1px solid rgba(216,164,94,.65);
+      border-radius: 50%;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font: 600 12px var(--display);
+      letter-spacing: 1px;
+      background: var(--ink);
+      animation: badgeBreathe 5s ease-in-out infinite;
+    }
+
+    .intro {
+      padding: 105px 10%;
+      background: var(--cream);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 8%;
+      align-items: center;
+    }
+    .section-tag {
+      margin: 0 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--tomato);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .section-tag::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+    }
+    .intro-side {
+      color: var(--muted-dark);
+      font: italic 600 21px/1.5 var(--serif);
+      max-width: 260px;
+    }
+    .intro-main h2 {
+      margin: 0;
+      font: 700 clamp(43px, 5vw, 70px)/1.04 var(--display);
+      letter-spacing: -.8px;
+      text-transform: uppercase;
+    }
+    .intro-main h2 em {
+      color: var(--tomato);
+      font: italic 600 .92em var(--serif);
+      text-transform: none;
+    }
+    .intro-main p {
+      max-width: 520px;
+      color: #75695d;
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 24px 0 0;
+    }
+
+    .food-gallery {
+      padding: 100px 7.2% 112px;
+      background: #211812;
+    }
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+    .gallery-head h2 {
+      margin: 0;
+      font: 700 clamp(43px, 5.4vw, 72px)/.98 var(--display);
+      text-transform: uppercase;
+      letter-spacing: -.7px;
+    }
+    .gallery-head h2 em {
+      color: var(--gold);
+      font: italic 600 .91em var(--serif);
+      text-transform: none;
+    }
+    .gallery-head p {
+      max-width: 270px;
+      margin: 0 0 4px;
+      color: #b8a99a;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr 1fr;
+      grid-template-rows: 340px;
+      gap: 16px;
+    }
+    .gallery-item {
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      background: #3b2a20;
+      border-radius: 2px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.6));
+      pointer-events: none;
+    }
+    .gallery-label {
+      position: absolute;
+      z-index: 2;
+      left: 17px;
+      bottom: 16px;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .illustrative {
+      margin: 15px 0 0;
+      color: #8f8173;
+      font-size: 9px;
+      letter-spacing: .4px;
+    }
+
+    .menu-callout {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      background: var(--tomato);
+      min-height: 440px;
+      overflow: hidden;
+    }
+    .menu-copy {
+      padding: 80px 10% 75px 14%;
+      align-self: center;
+    }
+    .menu-copy .section-tag { color: #f6d4bf; }
+    .menu-copy h2 {
+      margin: 0;
+      color: white;
+      font: 700 clamp(45px, 5.4vw, 76px)/.96 var(--display);
+      text-transform: uppercase;
+    }
+    .menu-copy h2 em {
+      color: #32150f;
+      font: italic 600 .91em var(--serif);
+      text-transform: none;
+    }
+    .menu-copy p {
+      max-width: 420px;
+      color: #f8dfd3;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 23px 0 27px;
+    }
+    .button-light {
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .button-light:hover { background: white; }
+    .menu-image {
+      min-height: 440px;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-image img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center;
+    }
+    .menu-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--tomato), transparent 40%);
+    }
+
+    .contact {
+      padding: 105px 10%;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .contact-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+    .contact-title h2 {
+      margin: 0;
+      font: 700 clamp(45px, 5.8vw, 78px)/.95 var(--display);
+      text-transform: uppercase;
+    }
+    .contact-title h2 em {
+      color: var(--tomato);
+      font: italic 600 .9em var(--serif);
+      text-transform: none;
+    }
+    .contact-title > p {
+      max-width: 230px;
+      color: var(--muted-dark);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 7%;
+      align-items: stretch;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 27px;
+    }
+    .detail {
+      border-top: 1px solid var(--line-light);
+      padding-top: 18px;
+    }
+    .detail-label {
+      display: block;
+      color: var(--tomato);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 11px;
+    }
+    .detail p, .detail a:not(.text-action) {
+      color: #382d24;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .detail .phone {
+      font-size: 21px !important;
+      font-weight: 800;
+      letter-spacing: -.4px;
+    }
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      color: var(--tomato);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .text-action span { font-size: 16px; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4b9162;
+      box-shadow: 0 0 0 4px rgba(75,145,98,.13);
+    }
+    .contact-cta { align-self: flex-start; margin-top: 1px; }
+    .map-wrap {
+      min-height: 470px;
+      position: relative;
+      background: #d8cbbb;
+      border: 1px solid rgba(23,17,13,.12);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 470px;
+      border: 0;
+      filter: saturate(.65) sepia(.12);
+    }
+    .map-link {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 13px 15px;
+      color: white;
+      background: var(--ink);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 28px 7.2%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      background: var(--ink);
+      border-top: 1px solid var(--line-dark);
+    }
+    .footer-location, .footer-copy, .photo-credit {
+      color: #9b8c7d;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .photo-credit a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .back-top {
+      color: #e8dccc;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .back-top:hover { color: var(--gold); }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 30;
+      right: 22px;
+      bottom: 22px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #1fab60;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .whatsapp-float:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.38); }
+    .whatsapp-float svg { width: 25px; height: 25px; fill: white; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .gallery-grid .gallery-item:nth-child(2) { transition-delay: .10s; }
+    .gallery-grid .gallery-item:nth-child(3) { transition-delay: .20s; }
+    .menu-image img { transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .menu-image:hover img { transform: scale(1.045); }
+    .map-wrap { transition: box-shadow .35s ease, transform .35s ease; }
+    .map-wrap:hover { box-shadow: 0 18px 42px rgba(23,17,13,.12); }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes photoSheen {
+      0%, 18% { left: -45%; opacity: 0; }
+      28% { opacity: 1; }
+      48%, 100% { left: 125%; opacity: 0; }
+    }
+    @keyframes badgeBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(216,164,94,0); }
+      50% { box-shadow: 0 0 0 7px rgba(216,164,94,.055); }
+    }
+    @keyframes photoEnter {
+      from { opacity: .4; clip-path: inset(0 0 0 12%); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.09); }
+    }
+
+    @media (max-width: 900px) {
+      .topbar { padding: 0 5%; }
+      .hero { grid-template-columns: .9fr 1.1fr; }
+      .hero-copy { padding-left: 8%; }
+      .hero-photo-wrap { margin-right: 5%; min-height: 500px; }
+      .intro, .contact { padding-left: 7%; padding-right: 7%; }
+      .food-gallery { padding-left: 5%; padding-right: 5%; }
+      .gallery-grid { grid-template-rows: 290px; }
+      .menu-copy { padding-left: 10%; }
+      footer { padding-left: 5%; padding-right: 5%; }
+    }
+
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 72px; }
+      .topbar { min-height: 70px; padding: 0 6%; }
+      .logo-icon { width: 37px; height: 37px; }
+      .logo-type { font-size: 15px; }
+      .menu-toggle { display: block; }
+      .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        margin: 6px 0;
+        background: white;
+        transition: transform .2s;
+      }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+      .nav {
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        padding: 0 6%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        background: var(--ink);
+        transition: max-height .3s ease, padding .3s ease;
+      }
+      .nav.open { max-height: 290px; padding: 12px 6% 22px; border-bottom: 1px solid var(--line-dark); }
+      .nav a:not(.nav-button) { padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
+      .nav-button { margin-top: 14px; text-align: center; }
+      .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 70px);
+        min-height: calc(100svh - 70px);
+      }
+      .hero-copy { order: 1; padding: 58px 6% 34px; }
+      .eyebrow { font-size: 9px; letter-spacing: 1.6px; }
+      h1 { font-size: clamp(67px, 19vw, 105px); margin: 23px 0 17px; }
+      h1 .serif-word { font-size: clamp(51px, 14vw, 76px); }
+      .hero-description { font-size: 14px; margin: 18px 0 24px; max-width: 290px; }
+      .actions { gap: 17px; }
+      .button { min-height: 51px; padding: 0 16px; gap: 18px; font-size: 9px; }
+      .hero-note { margin-top: 32px; font-size: 8px; }
+      .hero-photo-wrap {
+        order: 2;
+        min-height: 380px;
+        margin: 0 5% 28px 6%;
+        border-radius: 2px 75px 2px 2px;
+      }
+      .hero-corner { width: 65px; height: 65px; left: -12px; bottom: 40px; font-size: 10px; }
+      .photo-caption { font-size: 8px; left: 15px; bottom: 15px; }
+      .intro { display: block; padding: 72px 7%; }
+      .intro-side { font-size: 18px; margin-bottom: 32px; }
+      .intro-main h2 { font-size: clamp(42px, 12vw, 60px); }
+      .intro-main p { font-size: 13px; }
+      .food-gallery { padding: 72px 6%; }
+      .gallery-head { display: block; margin-bottom: 25px; }
+      .gallery-head h2 { font-size: clamp(43px, 12vw, 61px); }
+      .gallery-head p { margin-top: 17px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 190px; gap: 10px; }
+      .gallery-item:first-child { grid-column: 1 / -1; }
+      .gallery-label { left: 12px; bottom: 12px; font-size: 8px; }
+      .menu-callout { display: flex; flex-direction: column; }
+      .menu-copy { padding: 68px 7%; }
+      .menu-copy h2 { font-size: clamp(48px, 13vw, 66px); }
+      .menu-copy p { font-size: 12px; }
+      .menu-image { min-height: 270px; }
+      .menu-image::after { background: linear-gradient(180deg, var(--tomato), transparent 38%); }
+      .contact { padding: 72px 7%; }
+      .contact-title { display: block; margin-bottom: 33px; }
+      .contact-title h2 { font-size: clamp(45px, 13vw, 68px); }
+      .contact-title > p { margin-top: 18px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .contact-details { gap: 22px; }
+      .map-wrap, .map-wrap iframe { min-height: 330px; }
+      footer { padding: 27px 6%; display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+      .footer-location { text-align: right; }
+      .photo-credit { grid-column: 1 / -1; }
+      .back-top { text-align: right; }
+      .footer-copy { font-size: 8px; }
+      .whatsapp-float { width: 50px; height: 50px; right: 15px; bottom: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .hero-copy > * { opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none; }
+      .hero-photo { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="inicio">
+    <a href="#inicio" class="logo" aria-label="Monster Burguer - início">
+      <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M7 23C7 13.6 14.6 6 24 6s17 7.6 17 17H7Z" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M8 27h32M10 33h28M13 39h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="m17 14 1 2m7-4v2m7 1-1 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-type"><span>MONSTER</span><span>BURGUER</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#sobre">A Monster</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#contato">Localização</a>
+      <a class="nav-button" href="https://wa.me/5566996386262" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Hamburgueria em Sorriso · MT</div>
+        <h1>Deu fome?<span class="serif-word">Vai de Monster.</span></h1>
+        <p class="hero-description">Seu momento de matar a fome começa por aqui. Consulte as opções disponíveis e fale com a Monster.</p>
+        <div class="actions">
+          <a class="button" href="https://wa.me/5566996386262" target="_blank" rel="noopener">Chamar no WhatsApp <span class="arrow">↗</span></a>
+          <a class="sub-link" href="#contato">Encontrar a loja <span>↓</span></a>
+        </div>
+        <div class="hero-note">Monster Burguer <b>•</b> Sorriso, Mato Grosso</div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1671106672702-5626deb87b0e?auto=format&fit=crop&w=1800&q=85" alt="Cheeseburger com queijo derretido, alface e tomate" fetchpriority="high">
+        <span class="hero-side-label">Hambúrguer · comida de verdade</span>
+        <span class="photo-caption">Uma pausa para matar a fome</span>
+        <span class="hero-corner">M.B.</span>
+      </div>
+    </section>
+
+    <section class="intro" id="sobre">
+      <div class="intro-side reveal">
+        <p class="section-tag">A Monster Burguer</p>
+        Em Sorriso, Mato Grosso.
+      </div>
+      <div class="intro-main reveal">
+        <h2>O assunto é <em>hambúrguer.</em></h2>
+        <p>A Monster Burguer é uma hamburgueria localizada em Sorriso. Quer conhecer as opções disponíveis? Entre em contato pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="food-gallery" id="galeria">
+      <div class="gallery-head reveal">
+        <div>
+          <p class="section-tag">Deu vontade?</p>
+          <h2>Olha só <em>isso.</em></h2>
+        </div>
+        <p>Um pouco de inspiração para abrir o apetite. Consulte diretamente com a Monster o que está disponível no cardápio.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1555658094-ca794654362c?auto=format&fit=crop&w=1300&q=85" alt="Hambúrguer servido com batatas fritas" loading="lazy">
+          <figcaption class="gallery-label">Hambúrguer e acompanhamento</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85" alt="Porção de batatas fritas em cesta" loading="lazy">
+          <figcaption class="gallery-label">Batatas fritas</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1518304256228-bb65fd3df672?auto=format&fit=crop&w=1000&q=85" alt="Hambúrguer com queijo e batatas em apresentação rústica" loading="lazy">
+          <figcaption class="gallery-label">Uma boa pedida</figcaption>
+        </figure>
+      </div>
+      <p class="illustrative">Fotos ilustrativas. As imagens não representam necessariamente os produtos servidos pela Monster Burguer.</p>
+    </section>
+
+    <section class="menu-callout" id="cardapio">
+      <div class="menu-copy reveal">
+        <p class="section-tag">Cardápio</p>
+        <h2>Qual vai ser<br><em>o seu pedido?</em></h2>
+        <p>Consulte pelo WhatsApp os hambúrgueres e as opções disponíveis. Assim você recebe as informações direto da Monster.</p>
+        <a class="button button-light" href="https://wa.me/5566996386262" target="_blank" rel="noopener">Consultar opções <span class="arrow">↗</span></a>
+      </div>
+      <div class="menu-image">
+        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1400&q=85" alt="Hambúrguer com alface e batatas fritas" loading="lazy">
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="contact-title reveal">
+        <div>
+          <p class="section-tag">Faça uma visita</p>
+          <h2>Estamos por <em>aqui.</em></h2>
+        </div>
+        <p>Entre em contato ou veja como chegar até a Monster Burguer.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details reveal">
+          <div class="detail">
+            <span class="detail-label">Endereço</span>
+            <p>R. das Videiras, 511<br>Jardim Alvorada, Sorriso - MT<br>78894-099</p>
+            <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=R.%20das%20Videiras%2C%20511%20-%20Jardim%20Alvorada%2C%20Sorriso%20-%20MT%2C%2078894-099" target="_blank" rel="noopener">Abrir rota <span>↗</span></a>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Telefone / WhatsApp</span>
+            <a class="phone" href="tel:+5566996386262">(66) 99638-6262</a>
+            <a class="text-action" href="https://wa.me/5566996386262" target="_blank" rel="noopener">Iniciar conversa <span>↗</span></a>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Funcionamento</span>
+            <p class="status">Aberto — fecha às 23:00</p>
+          </div>
+          <a class="button contact-cta" href="https://wa.me/5566996386262" target="_blank" rel="noopener">Falar com a Monster <span class="arrow">↗</span></a>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe
+            title="Localização da Monster Burguer em Sorriso - MT"
+            src="https://www.google.com/maps?q=R.%20das%20Videiras%2C%20511%20-%20Jardim%20Alvorada%2C%20Sorriso%20-%20MT%2C%2078894-099&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=R.%20das%20Videiras%2C%20511%20-%20Jardim%20Alvorada%2C%20Sorriso%20-%20MT%2C%2078894-099" target="_blank" rel="noopener">Ver no Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#inicio" class="logo" aria-label="Voltar ao início">
+      <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M7 23C7 13.6 14.6 6 24 6s17 7.6 17 17H7Z" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M8 27h32M10 33h28M13 39h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="m17 14 1 2m7-4v2m7 1-1 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-type"><span>MONSTER</span><span>BURGUER</span></span>
+    </a>
+    <span class="footer-location">Sorriso · Mato Grosso</span>
+    <span class="photo-credit">Fotos ilustrativas: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a></span>
+    <a class="back-top" href="#inicio">Voltar ao topo ↑</a>
+    <span class="footer-copy">© <span id="year"></span> Monster Burguer</span>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5566996386262" target="_blank" rel="noopener" aria-label="Falar com a Monster Burguer pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.9 1 1-3.8-.3-.4a9.8 9.8 0 1 1 8.6 4.8Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.8.8.4 1.4.6 1.9.7.8.3 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!open));
+      menuButton.setAttribute('aria-label', open ? 'Abrir menu' : 'Fechar menu');
+      nav.classList.toggle('open', !open);
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
